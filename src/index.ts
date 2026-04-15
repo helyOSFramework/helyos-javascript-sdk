@@ -18,6 +18,7 @@ import fetch from "node-fetch";
 import { SYSTEMLOGS } from "./cruds/system_logs";
 import { USERACCOUNT } from "./cruds/userAccounts";
 import { MAPOBJECTS } from "./cruds/map_objects";
+import { STREAM_MESSAGES } from "./cruds/stream_messages";
 import { INSTANT_ACTIONS } from "./cruds/instant_actions";
 import { MISSIONQUEUE } from "./cruds/mission_queue";
 import { AGENTS_INTERCONNECTIONS } from "./cruds/tools_interconnections";
@@ -53,6 +54,7 @@ export class HelyosServices {
     mapObjects: MAPOBJECTS;
     agents: AGENTS;
     yard: YARD;
+    streamMessages: STREAM_MESSAGES;
     instantActions: INSTANT_ACTIONS;
     systemLogs: SYSTEMLOGS;
     assignments: ASSIGNMENT;
@@ -116,6 +118,7 @@ export class HelyosServices {
         if (this.connected) {
             this.mapObjects = new MAPOBJECTS(this._client, this.socket);
             this.userAccounts = new USERACCOUNT(this._client, this.socket);
+            this.streamMessages = new STREAM_MESSAGES(this._client, this.socket);
             this.instantActions = new INSTANT_ACTIONS(this._client, this.socket);
             this.agents = new AGENTS(this._client, this.socket);
             this.missionQueue = new MISSIONQUEUE(this._client, this.socket);
